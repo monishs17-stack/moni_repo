@@ -1,0 +1,32 @@
+!doctype html
+html
+meta name='viewport' content='width=device-width,initial-scale=1'
+title>Production Delay Prevention Checklist/title
+style>body{margin:0;font:17px/1.6 system-ui;color:#152b42;background:#eef4fa}header{background:#10243c;color:white;padding:65px 8%}h1{font-size:clamp(35px,6vw,65px);line-height:1.1}main{max-width:850px;margin:30px auto;padding:20px}section{background:white;padding:25px;border-radius:16px}label{display:block;padding:12px;border-bottom:1px solid #ddd}input{accent-color:#176cbe}button,a{background:#31d3b0;color:#10243c;padding:12px;border:0;border-radius:8px;font-weight:bold}progress{width:100%}/style
+header
+FACTORYFLOW
+h1>Prevent production delays before they cost you./h1
+p>Free 15-point production health check for manufacturing owners./p
+a href='#check'>Start your checklist/a
+/header
+main
+section id='check'>
+h2>Production Delay Prevention Checklist/h2
+p>Tick the practices your factory follows consistently./p
+div id='items'/div
+h3 id='score'>0 / 15 practices in place/h3
+progress id='bar' max='15' value='0'/progress
+p id='risk'>Identify your improvement opportunities./p
+button onclick='window.print()'
+Save or print assessment/button
+/section
+h2>Where AI automation can help/h2
+p>Low-stock alerts, maintenance reminders, daily production updates and at-risk order notifications can help teams act earlier./p
+h2>Turn your results into an action plan/h2
+p>Share your assessment with the consultant who sent you this checklist to discuss your highest-impact gaps. This self-assessment is not a guarantee against delays./p
+/main
+script
+let a=['Low-stock alerts are enabled','Supplier commitments are tracked','Upcoming material shortages are identified','Supplier delivery dates are reviewed early','Preventive maintenance is scheduled','Maintenance reminders are sent','Breakdowns are recorded','Recurring downtime is reviewed','Daily production plans are shared','Shift progress is reported','Staffing shortages are identified early','Bottlenecks are escalated','Orders are tracked against deadlines','At-risk orders are flagged early','Customers receive timely delivery updates']
+items.innerHTML=a.map(t=> '&lt;label&gt;&lt;input type=checkbox&gt; '+t+'&lt;/label&gt;').join('')
+items.onchange=&gt;{let n=document.querySelectorAll('input:checked').length;score.textContent=n+' / 15 practices in place';bar.value=n;risk.textContent=(15-n)+' improvement opportunities';}/script
+/html
